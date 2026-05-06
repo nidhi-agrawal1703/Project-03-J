@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Build_Report" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="6fde05c4-8b2e-47f2-86ee-b725084a4796">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter1.xml"/>
+	<queryString language="SQL">
+		<![CDATA[select roll_no,name,physics,chemistry,maths,(physics+chemistry+maths) as total from st_marksheet where physics>=33 and chemistry>=33 and maths>=33 order by total desc limit 0,5;]]>
+	</queryString>
+	<field name="roll_no" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="roll_no"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="st_marksheet"/>
+	</field>
+	<field name="name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="name"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="st_marksheet"/>
+	</field>
+	<field name="physics" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="physics"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="st_marksheet"/>
+	</field>
+	<field name="chemistry" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="chemistry"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="st_marksheet"/>
+	</field>
+	<field name="maths" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="maths"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="st_marksheet"/>
+	</field>
+	<field name="total" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.label" value="total"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch">
+			<staticText>
+				<reportElement x="240" y="24" width="100" height="30" uuid="1e032f5b-3283-46b6-8706-45f234b03df9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Marksheet Merit List]]></text>
+			</staticText>
+			<textField pattern="MMMMM dd, yyyy">
+				<reportElement x="445" y="0" width="100" height="30" uuid="66730182-3e84-48be-ae26-48956d711e20"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="61" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="95" height="30" uuid="34352412-5aa4-4292-89ea-a8b235cd826c">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="9c03152f-8a96-4242-8908-60d87680e31c"/>
+				</reportElement>
+				<text><![CDATA[roll_no]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="95" y="0" width="92" height="30" uuid="d1a49241-ff2f-4aa1-a640-03078472735a">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="67cab5c3-6207-4330-a2df-8ccbdd56ed42"/>
+				</reportElement>
+				<text><![CDATA[name]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="187" y="0" width="92" height="30" uuid="3b467b9a-e1b6-4898-a1be-f2733d785076">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="98a523a4-2712-452f-a57f-4b31bdfe00c4"/>
+				</reportElement>
+				<text><![CDATA[physics]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="279" y="0" width="92" height="30" uuid="82d6ba51-cc7a-4dfc-84a3-5f433112672a">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="dac415ec-8016-400f-8700-ebeb0688c653"/>
+				</reportElement>
+				<text><![CDATA[chemistry]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="371" y="0" width="92" height="30" uuid="c8b1e8c6-a557-461b-81a1-bda8a393981e">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="80ad6ea2-564d-4e1b-aece-5e57cd068f29"/>
+				</reportElement>
+				<text><![CDATA[maths]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="463" y="0" width="92" height="30" uuid="50888c60-669f-479f-adef-f1351209d06a">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b3428b1d-e87a-40b5-9536-cca0cc685006"/>
+				</reportElement>
+				<text><![CDATA[total]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="125" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="95" height="30" uuid="1fca822d-3ba4-4fa0-a598-8729904922a3">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="9c03152f-8a96-4242-8908-60d87680e31c"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{roll_no}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="95" y="0" width="92" height="30" uuid="8800fbe2-fce0-4eda-a367-fe7b7c92ab3e">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="67cab5c3-6207-4330-a2df-8ccbdd56ed42"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{name}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="187" y="0" width="92" height="30" uuid="88bed304-6c3c-43d7-885b-06a2fd3d3f98">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="98a523a4-2712-452f-a57f-4b31bdfe00c4"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{physics}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="279" y="0" width="92" height="30" uuid="1c5cc190-9efb-495e-9801-96d28ea1ac7d">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="dac415ec-8016-400f-8700-ebeb0688c653"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{chemistry}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="371" y="0" width="92" height="30" uuid="57d9dad5-9a82-4b03-bee8-611f6052d118">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="80ad6ea2-564d-4e1b-aece-5e57cd068f29"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{maths}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="463" y="0" width="92" height="30" uuid="4140b831-1cd1-4805-8e77-189b2b73d48e">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b3428b1d-e87a-40b5-9536-cca0cc685006"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{total}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch">
+			<textField>
+				<reportElement x="450" y="0" width="100" height="30" uuid="c153b861-c8e3-4e3b-9c03-907f2724e6aa"/>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>
